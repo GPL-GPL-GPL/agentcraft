@@ -1,0 +1,41 @@
+{
+  "name": "agentcraft",
+  "version": "0.1.0",
+  "description": "Professional RTS-style local agent orchestrator for Codex and Claude Code.",
+  "main": "./out/main/index.js",
+  "type": "module",
+  "private": true,
+  "author": "gabeb",
+  "license": "UNLICENSED",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "npm run typecheck && npm run check:colors && npm test && electron-vite build",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check:colors": "node scripts/check-colors.mjs"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.6.0",
+    "lucide-react": "^1.11.0",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "three": "^0.184.0",
+    "zustand": "^5.0.12"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@types/three": "^0.184.0",
+    "@vitejs/plugin-react": "^5.1.4",
+    "electron": "^41.3.0",
+    "electron-vite": "^5.0.0",
+    "jsdom": "^29.0.2",
+    "playwright": "^1.59.1",
+    "typescript": "^6.0.3",
+    "vite": "^7.3.2",
+    "vitest": "^4.1.5"
+  }
+}
