@@ -10,3 +10,8 @@ dist/
 *.sqlite-wal
 .env
 .env.local
+native/agentcraft/build/
+.agentcraft/
+.claude/
+.claude-history/
+.codex/

@@ -11,6 +11,8 @@ import type {
   RuntimeDetection,
   SandboxMode,
 } from "@shared/contracts";
+import { COMMAND_TILE_VISUALS } from "../visuals/assetManifest";
+import type { CommandTileVisual } from "../visuals/assetManifest";
 
 interface CommandBarProps {
   disabled: boolean;
@@ -39,6 +41,7 @@ interface CommandTile {
   description: string;
   icon: ReactNode;
   enabled: boolean;
+  visual?: CommandTileVisual;
   action?: () => void | Promise<void>;
 }
 
@@ -70,7 +73,7 @@ export function CommandBar({
 
   const commandTiles = useMemo<CommandTile[]>(() => {
     if (selectedBuilding?.type === "town-hall") {
-      return [
+      return attachTileVisuals([
         {
           id: "open-workspace",
           label: "Open",
@@ -105,11 +108,11 @@ export function CommandBar({
             }
           },
         },
-      ];
+      ]);
     }
 
     if (selectedBuilding?.type === "barracks") {
-      return [
+      return attachTileVisuals([
         {
           id: "spawn-agent",
           label: "Spawn",
@@ -118,11 +121,11 @@ export function CommandBar({
           enabled: Boolean(prompt.trim()) && !disabled,
           action: () => onCreateMission(prompt, spawnRole, selectedRuntime),
         },
-      ];
+      ]);
     }
 
     if (selectedBuilding?.type === "scout-tower") {
-      return [
+      return attachTileVisuals([
         {
           id: "refresh-quests",
           label: "Scout",
@@ -131,21 +134,21 @@ export function CommandBar({
           enabled: true,
           action: onRefreshQuests,
         },
-      ];
+      ]);
     }
 
     if (selectedBuilding) {
-      return selectedBuilding.commands.map((command) => ({
+      return attachTileVisuals(selectedBuilding.commands.map((command) => ({
         id: command.id,
         label: command.label,
         description: command.description,
         icon: buildingCommandIcon(selectedBuilding),
         enabled: command.enabled,
-      }));
+      })));
     }
 
     if (selectedAgent) {
-      return [
+      return attachTileVisuals([
         {
           id: "send-agent-prompt",
           label: "Send",
@@ -160,7 +163,7 @@ export function CommandBar({
             setOperatorPrompt("");
           },
         },
-      ];
+      ]);
     }
 
     return [];
@@ -305,6 +308,7 @@ export function CommandBar({
               title={tile.description}
               onClick={() => void tile.action?.()}
             >
+              <kbd>{tile.visual?.hotkey ?? String(index + 1)}</kbd>
               {tile.icon}
               <span>{tile.label}</span>
             </button>
@@ -348,4 +352,11 @@ function buildingCommandIcon(building: BuildingEntity): ReactNode {
     case "scout-tower":
       return <Hammer size={18} />;
   }
+}
+
+function attachTileVisuals(tiles: CommandTile[]): CommandTile[] {
+  return tiles.map((tile) => ({
+    ...tile,
+    visual: COMMAND_TILE_VISUALS.find((visual) => visual.commandId === tile.id),
+  }));
 }

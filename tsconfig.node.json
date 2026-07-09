@@ -22,6 +22,7 @@
     "electron.vite.config.ts",
     "src/main/**/*.ts",
     "src/preload/**/*.ts",
+    "src/renderer/visuals/**/*.ts",
     "src/shared/**/*.ts",
     "tests/**/*.ts",
     "vitest.config.ts"
